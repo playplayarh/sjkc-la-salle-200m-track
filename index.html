@@ -1,0 +1,873 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SJKC La Salle 200m 草场跑道画线教程 + 计算器</title>
+  <style>
+    :root {
+      --bg: #f6f8f3;
+      --paper: #ffffff;
+      --ink: #17231c;
+      --muted: #5d6b61;
+      --line: #d9e2d4;
+      --green: #2f7d4a;
+      --green-dark: #1f5b37;
+      --yellow: #f3b33d;
+      --red: #c7473f;
+      --blue: #3176b6;
+      --shadow: 0 16px 40px rgba(24, 48, 31, 0.10);
+      --radius: 8px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, "Microsoft YaHei", "PingFang SC", sans-serif;
+      color: var(--ink);
+      background: linear-gradient(180deg, #eef5eb 0%, var(--bg) 360px);
+      line-height: 1.55;
+    }
+
+    header {
+      padding: 28px 18px 12px;
+    }
+
+    .wrap {
+      width: min(1180px, calc(100% - 32px));
+      margin: 0 auto;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(320px, 0.9fr);
+      gap: 22px;
+      align-items: stretch;
+    }
+
+    .intro,
+    .panel,
+    .section {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    .intro {
+      padding: 26px;
+      min-height: 100%;
+    }
+
+    h1 {
+      margin: 0 0 12px;
+      font-size: clamp(28px, 4vw, 48px);
+      line-height: 1.08;
+      letter-spacing: 0;
+    }
+
+    h2 {
+      margin: 0 0 14px;
+      font-size: clamp(21px, 2vw, 28px);
+      line-height: 1.2;
+      letter-spacing: 0;
+    }
+
+    h3 {
+      margin: 0 0 10px;
+      font-size: 18px;
+      line-height: 1.25;
+    }
+
+    p {
+      margin: 0 0 12px;
+    }
+
+    .lead {
+      color: var(--muted);
+      font-size: 17px;
+      max-width: 760px;
+    }
+
+    .quick-answer {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 20px;
+    }
+
+    .metric {
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 12px;
+      background: #fbfdf9;
+    }
+
+    .metric .label {
+      display: block;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .metric strong {
+      display: block;
+      margin-top: 4px;
+      font-size: 22px;
+      line-height: 1.1;
+      color: var(--green-dark);
+    }
+
+    .panel {
+      padding: 18px;
+    }
+
+    main {
+      padding: 14px 0 34px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 380px minmax(0, 1fr);
+      gap: 18px;
+      align-items: start;
+    }
+
+    .controls {
+      position: sticky;
+      top: 12px;
+    }
+
+    form {
+      display: grid;
+      gap: 13px;
+    }
+
+    label {
+      display: grid;
+      gap: 6px;
+      color: var(--muted);
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    input,
+    select {
+      width: 100%;
+      min-height: 42px;
+      border: 1px solid #becdbc;
+      border-radius: 6px;
+      padding: 9px 10px;
+      color: var(--ink);
+      background: #fff;
+      font: 700 16px/1.2 Arial, "Microsoft YaHei", sans-serif;
+    }
+
+    input:focus,
+    select:focus {
+      outline: 3px solid rgba(49, 118, 182, 0.18);
+      border-color: var(--blue);
+    }
+
+    .result-band {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .result {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 14px;
+      min-height: 96px;
+      box-shadow: var(--shadow);
+    }
+
+    .result span {
+      display: block;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .result strong {
+      display: block;
+      margin-top: 6px;
+      font-size: clamp(20px, 2.2vw, 30px);
+      line-height: 1.05;
+      color: var(--green-dark);
+    }
+
+    .status {
+      margin-bottom: 18px;
+      border-left: 6px solid var(--green);
+      background: #eff8ef;
+      padding: 14px 16px;
+      border-radius: 6px;
+      font-weight: 700;
+    }
+
+    .status.warning {
+      border-left-color: var(--red);
+      background: #fff2ef;
+    }
+
+    .status small {
+      display: block;
+      margin-top: 5px;
+      color: var(--muted);
+      font-weight: 400;
+    }
+
+    .section {
+      padding: 20px;
+      margin-bottom: 18px;
+    }
+
+    .diagram-card {
+      overflow: hidden;
+      padding: 0;
+    }
+
+    .diagram-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 16px 18px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .diagram-head p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .svg-wrap {
+      background: #e9f2e6;
+      padding: 16px;
+    }
+
+    svg {
+      display: block;
+      width: 100%;
+      height: auto;
+      min-height: 320px;
+      border-radius: 8px;
+      background:
+        linear-gradient(90deg, rgba(255,255,255,0.18) 1px, transparent 1px),
+        linear-gradient(0deg, rgba(255,255,255,0.18) 1px, transparent 1px),
+        #6fab69;
+      background-size: 28px 28px;
+    }
+
+    .formula {
+      display: grid;
+      gap: 8px;
+      margin-top: 12px;
+      padding: 14px;
+      border-radius: 6px;
+      background: #f8faf6;
+      border: 1px solid var(--line);
+      font-family: Consolas, "Courier New", monospace;
+      color: #24352a;
+      overflow-x: auto;
+    }
+
+    ol,
+    ul {
+      margin: 0;
+      padding-left: 22px;
+    }
+
+    li {
+      margin: 8px 0;
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .note {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 14px;
+    }
+
+    .info-block {
+      border-left: 5px solid var(--green);
+      padding: 12px 14px;
+      background: #f8faf6;
+      border-radius: 6px;
+    }
+
+    .info-block p:last-child {
+      margin-bottom: 0;
+    }
+
+    .table-wrap {
+      margin-top: 14px;
+      overflow-x: auto;
+      border: 1px solid var(--line);
+      border-radius: 7px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 620px;
+      background: #fff;
+    }
+
+    th,
+    td {
+      padding: 11px 12px;
+      border-bottom: 1px solid var(--line);
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      background: #edf5eb;
+      color: var(--green-dark);
+      font-size: 14px;
+    }
+
+    tr:last-child td {
+      border-bottom: 0;
+    }
+
+    .time-total {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-left: 5px solid var(--yellow);
+      background: #fff8e8;
+      border-radius: 6px;
+      font-weight: 700;
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      min-height: 30px;
+      border-radius: 999px;
+      padding: 4px 10px;
+      background: #e7f1e7;
+      color: var(--green-dark);
+      font-weight: 700;
+      font-size: 13px;
+      white-space: nowrap;
+    }
+
+    .footer {
+      color: var(--muted);
+      font-size: 13px;
+      text-align: center;
+      padding: 12px 0 28px;
+    }
+
+    @media (max-width: 980px) {
+      .hero,
+      .grid,
+      .two-col,
+      .info-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .controls {
+        position: static;
+      }
+
+      .result-band,
+      .quick-answer {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 620px) {
+      .wrap {
+        width: min(100% - 20px, 1180px);
+      }
+
+      header {
+        padding-top: 16px;
+      }
+
+      .intro,
+      .panel,
+      .section {
+        padding: 16px;
+      }
+
+      .result-band,
+      .quick-answer {
+        grid-template-columns: 1fr;
+      }
+
+      .diagram-head {
+        display: block;
+      }
+
+      svg {
+        min-height: 250px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap hero">
+      <section class="intro">
+        <h1>SJKC La Salle 200m 草场跑道画线教程 + 计算器</h1>
+        <p class="lead">这个工具帮助学校老师先确定第一个内圈（inner oval），再根据道数、道宽和安全边距判断草场是否足够。目标是学校运动会实用、安全、容易执行，不是专业赛事认证。</p>
+        <div class="quick-answer">
+          <div class="metric">
+            <span class="label">默认内圈半径</span>
+            <strong id="heroRadius">17.20 m</strong>
+          </div>
+          <div class="metric">
+            <span class="label">默认每条直道</span>
+            <strong id="heroStraight">45.34 m</strong>
+          </div>
+          <div class="metric">
+            <span class="label">默认需要场地</span>
+            <strong id="heroRequired">93.50 × 48.16 m</strong>
+          </div>
+        </div>
+      </section>
+
+      <aside class="panel">
+        <h2>核心原则</h2>
+        <p>先画第一个内圈，不要凭感觉直接画椭圆。200m 是按 Lane 1 的测量线计算，不是按白线内缘直接量。</p>
+        <p class="note">草场没有 raised kerb（凸起内缘）时，Lane 1 测量偏移通常用 0.20m；如果有 raised kerb，可用 0.30m。</p>
+        <div class="formula">
+          <div>R_measure = R_inner + measurementOffset</div>
+          <div>StraightLength = (200 - 2 × π × R_measure) / 2</div>
+        </div>
+      </aside>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="grid">
+      <aside class="panel controls">
+        <h2>输入数据</h2>
+        <form id="trackForm">
+          <label>
+            草场可用长度（m）
+            <input id="fieldLength" type="number" min="1" step="0.1" value="100">
+          </label>
+          <label>
+            草场可用宽度（m）
+            <input id="fieldWidth" type="number" min="1" step="0.1" value="55">
+          </label>
+          <label>
+            跑道道数
+            <input id="laneCount" type="number" min="1" max="8" step="1" value="4">
+          </label>
+          <label>
+            道宽 lane width（m）
+            <input id="laneWidth" type="number" min="0.8" step="0.01" value="1.22">
+          </label>
+          <label>
+            画线宽度 line width（m）
+            <input id="lineWidth" type="number" min="0.01" step="0.01" value="0.05">
+          </label>
+          <label>
+            内圈半径 R_inner（m）
+            <input id="rInner" type="number" min="5" step="0.1" value="17.2">
+          </label>
+          <label>
+            Lane 1 测量偏移 measurement offset
+            <select id="measurementOffset">
+              <option value="0.20" selected>0.20m（草场无 raised kerb）</option>
+              <option value="0.30">0.30m（有 raised kerb）</option>
+            </select>
+          </label>
+          <label>
+            安全边距 margin（m）
+            <input id="margin" type="number" min="0" step="0.1" value="2">
+          </label>
+        </form>
+      </aside>
+
+      <div>
+        <section class="result-band" aria-live="polite">
+          <div class="result">
+            <span>第一个内圈半径 R_inner</span>
+            <strong id="resultInner">17.20 m</strong>
+          </div>
+          <div class="result">
+            <span>两个弯道圆心距离 C1-C2</span>
+            <strong id="resultCenters">45.34 m</strong>
+          </div>
+          <div class="result">
+            <span>每条直道长度</span>
+            <strong id="resultStraight">45.34 m</strong>
+          </div>
+          <div class="result">
+            <span>需要场地 Length × Width</span>
+            <strong id="resultRequired">93.50 × 48.16 m</strong>
+          </div>
+        </section>
+
+        <div id="status" class="status">
+          场地足够：可以按这个方案先试拉绳、撒临时粉线，再确认。
+          <small id="statusDetail">当前草场 100.00m × 55.00m，大于默认需要尺寸。</small>
+        </div>
+
+        <section class="section diagram-card">
+          <div class="diagram-head">
+            <div>
+              <h2>SVG 简图</h2>
+              <p>示意图会跟着输入数据更新，重点看 C1、C2、R_inner 和 StraightLength。</p>
+            </div>
+            <span class="tag" id="diagramTag">4 道 · Lane 1 = 200m</span>
+          </div>
+          <div class="svg-wrap">
+            <svg id="trackSvg" viewBox="0 0 900 520" role="img" aria-label="200m grass track diagram"></svg>
+          </div>
+        </section>
+
+        <section class="section">
+          <h2>示范视频</h2>
+          <p class="note">这个短动画示范如何先定中心线、标 C1/C2、用 R_inner 画两个半圆，再连接直线和扩道。</p>
+          <video controls playsinline preload="metadata" style="width:100%;border-radius:8px;border:1px solid var(--line);background:#111;margin-top:10px;">
+            <source src="sjkc-la-salle-200m-demo.webm" type="video/webm">
+            你的浏览器不支持直接播放 WebM 视频，请打开同一文件夹里的 sjkc-la-salle-200m-demo.webm。
+          </video>
+        </section>
+
+        <section class="section">
+          <h2>第一个内圈怎么画</h2>
+          <ol>
+            <li>先在草场中间拉一条中心线，尽量顺着草场最长方向。</li>
+            <li>在中心线上标记两个弯道圆心 <strong>C1</strong> 和 <strong>C2</strong>。</li>
+            <li><strong>C1 和 C2 的距离 = StraightLength</strong>，也就是计算器显示的“两个弯道圆心距离”。</li>
+            <li>用绳子绑在 C1，绳长 = <strong>R_inner</strong>，画左边半圆。</li>
+            <li>用绳子绑在 C2，绳长 = <strong>R_inner</strong>，画右边半圆。</li>
+            <li>用卷尺连接上下两条直线，形成完整内圈。上下直线要互相平行。</li>
+            <li>用 <strong>3-4-5 三角法</strong>检查直角和直线：例如量 3m、4m、5m，5m 那边刚好对上就接近直角。</li>
+          </ol>
+        </section>
+
+        <section class="section">
+          <h2>现场执行方案</h2>
+          <p>建议安排 <strong>6–8 人</strong>，由一名总负责人统一读尺寸和确认标记。以下时间是假设草场已经割草、天气正常、工具齐全的实用估算。</p>
+
+          <div class="info-grid">
+            <div class="info-block">
+              <h3>人员安排</h3>
+              <ul>
+                <li><strong>总负责人 1 人：</strong>看计算结果、读尺寸、记录和最后确认。</li>
+                <li><strong>测量组 2 人：</strong>测草场、拉中心线、标 C1 和 C2。</li>
+                <li><strong>弯道组 2 人：</strong>守圆心木桩、拉紧 R_inner 绳画半圆。</li>
+                <li><strong>直线与扩道组 2 人：</strong>连接直线、量道宽、检查平行。</li>
+                <li><strong>划线人员 1–2 人：</strong>先临时粉线，确认后使用划线机。</li>
+              </ul>
+              <p class="note">最低可由 4 人完成，但拉线、复查和正式画线会较慢。</p>
+            </div>
+
+            <div class="info-block">
+              <h3>需要工具</h3>
+              <ul>
+                <li>50m 或 100m 长卷尺至少 2 把</li>
+                <li>20m–30m 卷尺、粗绳和不易伸长的半径绳</li>
+                <li>木桩 10–20 支、小锤、标记旗或安全锥</li>
+                <li>临时标记粉、粉线、草地白灰或专用喷漆</li>
+                <li>草地划线机、记录板、笔和计算器页面</li>
+                <li>建议增加测距轮，用来复查 Lane 1 的 200m</li>
+              </ul>
+            </div>
+          </div>
+
+          <h3 style="margin-top:20px;">预计时间表</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>阶段</th>
+                  <th>预计时间</th>
+                  <th>工作内容</th>
+                  <th>负责人</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>准备与安全检查</td>
+                  <td>30 分钟</td>
+                  <td>清除石头、树枝、洞坑和积水；说明分工并摆放安全锥。</td>
+                  <td>全体</td>
+                </tr>
+                <tr>
+                  <td>测量草场与定中心线</td>
+                  <td>45 分钟</td>
+                  <td>确认可用长宽、跑道方向和终点后的减速空间。</td>
+                  <td>总负责人＋测量组</td>
+                </tr>
+                <tr>
+                  <td>标记 C1、C2</td>
+                  <td>30 分钟</td>
+                  <td>按 StraightLength 标圆心，复查 C1–C2 距离。</td>
+                  <td>测量组</td>
+                </tr>
+                <tr>
+                  <td>画第一个内圈</td>
+                  <td>45–60 分钟</td>
+                  <td>用 R_inner 绳长画两个半圆，再连接上下直线。</td>
+                  <td>弯道组＋直线组</td>
+                </tr>
+                <tr>
+                  <td>扩成第 2–4 道</td>
+                  <td>60–90 分钟</td>
+                  <td>每次向外量一个 lane width，先点标记再连接。</td>
+                  <td>直线与扩道组</td>
+                </tr>
+                <tr>
+                  <td>复查和试跑</td>
+                  <td>30–45 分钟</td>
+                  <td>检查 Lane 1、弯道平滑度、安全边距和终点减速区。</td>
+                  <td>总负责人＋2 名复查员</td>
+                </tr>
+                <tr>
+                  <td>正式画白线</td>
+                  <td>60–90 分钟</td>
+                  <td>所有尺寸确认后才使用白灰、喷漆或划线机。</td>
+                  <td>划线人员＋2 名辅助</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="time-total">总时间估算：6–8 人约 5–6 小时；4 人约 7–8 小时。若需要先割草、修补洞坑或雨后等待草地干燥，应另外预留时间。</div>
+
+          <h3 style="margin-top:20px;">正式画线前检查</h3>
+          <ul>
+            <li>C1–C2 距离与计算器显示的 StraightLength 一致。</li>
+            <li>两个半圆使用相同的 R_inner 绳长，绳子全程拉紧。</li>
+            <li>上下直线平行，半圆和直线交接处没有尖角。</li>
+            <li>每道宽度一致，Lane 1 测量线接近 200m。</li>
+            <li>外圈、终点后方和草场边缘保留安全空间。</li>
+            <li>先由成人慢跑一圈检查，确认后才让学生使用。</li>
+          </ul>
+        </section>
+
+        <section class="section">
+          <h2>实际画线步骤清单</h2>
+          <div class="two-col">
+            <ol>
+              <li>准备工具：长卷尺、绳子、木桩、粉线、标记喷漆、白灰或划线机。</li>
+              <li>测量草场可用长度和宽度，避开沟渠、树、硬物和危险区域。</li>
+              <li>定中心线，并确认中心线两边空间足够。</li>
+              <li>在中心线上标两个圆心 C1、C2。</li>
+              <li>用 R_inner 绳长画两个半圆。</li>
+            </ol>
+            <ol start="6">
+              <li>连接上下两条直线，完成第一个内圈。</li>
+              <li>按道宽画第 2、3、4 道；每一道从内圈向外量一个 lane width。</li>
+              <li>检查 Lane 1 测量线是否接近 200m。</li>
+              <li>先用临时粉线试跑和检查安全。</li>
+              <li>确认后最后才上白灰或喷漆。</li>
+            </ol>
+          </div>
+        </section>
+
+        <section class="section">
+          <h2>注意事项</h2>
+          <ul>
+            <li>不要直接凭感觉画椭圆；这样很容易一边大、一边小，最后距离也不准。</li>
+            <li>不要先画外圈；应该先确定第一个内圈，再往外扩道。</li>
+            <li>不要让弯道太急。半径太小会影响安全和跑步舒适度，尤其是小学生。</li>
+            <li>外道如果没有 stagger start（分道起跑前伸），会跑更远；学校比赛可用统一起跑，但要先说明这是趣味/校内用途。</li>
+            <li>小学生比赛建议优先安全，不要为了刚好 200m 而把弯道做得太窄。</li>
+          </ul>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer wrap">
+    SJKC La Salle school-use guide. 请先临时放线检查，再正式画白线。
+  </footer>
+
+  <script>
+    const $ = (id) => document.getElementById(id);
+
+    const fields = {
+      fieldLength: $("fieldLength"),
+      fieldWidth: $("fieldWidth"),
+      laneCount: $("laneCount"),
+      laneWidth: $("laneWidth"),
+      lineWidth: $("lineWidth"),
+      rInner: $("rInner"),
+      measurementOffset: $("measurementOffset"),
+      margin: $("margin")
+    };
+
+    function readNumber(input, fallback) {
+      const value = Number(input.value);
+      return Number.isFinite(value) ? value : fallback;
+    }
+
+    function fmt(value) {
+      return `${value.toFixed(2)} m`;
+    }
+
+    function ovalPath(cx1, cx2, cy, radius) {
+      const top = cy - radius;
+      const bottom = cy + radius;
+      return [
+        `M ${cx1} ${top}`,
+        `L ${cx2} ${top}`,
+        `A ${radius} ${radius} 0 0 1 ${cx2} ${bottom}`,
+        `L ${cx1} ${bottom}`,
+        `A ${radius} ${radius} 0 0 1 ${cx1} ${top}`,
+        "Z"
+      ].join(" ");
+    }
+
+    function line(x1, y1, x2, y2, color, width, dash = "") {
+      return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${color}" stroke-width="${width}" stroke-dasharray="${dash}" stroke-linecap="round"/>`;
+    }
+
+    function text(x, y, content, size = 18, anchor = "middle", color = "#17321f") {
+      return `<text x="${x}" y="${y}" text-anchor="${anchor}" font-size="${size}" font-weight="700" fill="${color}" font-family="Arial, Microsoft YaHei, sans-serif">${content}</text>`;
+    }
+
+    function calculate() {
+      const fieldLength = readNumber(fields.fieldLength, 0);
+      const fieldWidth = readNumber(fields.fieldWidth, 0);
+      const laneCount = Math.max(1, Math.round(readNumber(fields.laneCount, 4)));
+      const laneWidth = readNumber(fields.laneWidth, 1.22);
+      const lineWidth = readNumber(fields.lineWidth, 0.05);
+      const rInner = readNumber(fields.rInner, 17.2);
+      const measurementOffset = readNumber(fields.measurementOffset, 0.2);
+      const margin = readNumber(fields.margin, 2);
+
+      const rMeasure = rInner + measurementOffset;
+      const straightLength = (200 - 2 * Math.PI * rMeasure) / 2;
+      const outerRadius = rInner + laneCount * laneWidth;
+      const requiredLength = straightLength + 2 * outerRadius + 2 * margin;
+      const requiredWidth = 2 * outerRadius + 2 * margin;
+      const enough = straightLength > 0 && fieldLength >= requiredLength && fieldWidth >= requiredWidth;
+
+      return {
+        fieldLength,
+        fieldWidth,
+        laneCount,
+        laneWidth,
+        lineWidth,
+        rInner,
+        measurementOffset,
+        margin,
+        rMeasure,
+        straightLength,
+        outerRadius,
+        requiredLength,
+        requiredWidth,
+        enough
+      };
+    }
+
+    function updateNumbers(data) {
+      $("heroRadius").textContent = fmt(data.rInner);
+      $("heroStraight").textContent = fmt(data.straightLength);
+      $("heroRequired").textContent = `${data.requiredLength.toFixed(2)} × ${data.requiredWidth.toFixed(2)} m`;
+      $("resultInner").textContent = fmt(data.rInner);
+      $("resultCenters").textContent = fmt(data.straightLength);
+      $("resultStraight").textContent = fmt(data.straightLength);
+      $("resultRequired").textContent = `${data.requiredLength.toFixed(2)} × ${data.requiredWidth.toFixed(2)} m`;
+      $("diagramTag").textContent = `${data.laneCount} 道 · Lane 1 = 200m`;
+
+      const status = $("status");
+      const statusDetail = $("statusDetail");
+      status.classList.toggle("warning", !data.enough);
+
+      if (data.straightLength <= 0) {
+        status.innerHTML = `半径太大：这个 R_inner 会让 200m 跑道没有直道。<small id="statusDetail">请减少 R_inner，直到 StraightLength 大于 0。</small>`;
+        return;
+      }
+
+      if (data.enough) {
+        status.innerHTML = `场地足够：可以按这个方案先试拉绳、撒临时粉线，再确认。<small id="statusDetail">当前草场 ${data.fieldLength.toFixed(2)}m × ${data.fieldWidth.toFixed(2)}m，大于需要 ${data.requiredLength.toFixed(2)}m × ${data.requiredWidth.toFixed(2)}m。</small>`;
+      } else {
+        status.innerHTML = `场地可能不够：先不要正式上白灰。<small id="statusDetail">可考虑减少道数、稍微减少 R_inner 或缩小安全边距；但半径太小会让弯道更急，影响安全和跑步舒适度。</small>`;
+      }
+    }
+
+    function updateSvg(data) {
+      const svg = $("trackSvg");
+      const cx1 = 305;
+      const cx2 = 595;
+      const cy = 260;
+      const baseRadius = 118;
+      const laneGap = Math.max(7, Math.min(18, 112 / Math.max(data.laneCount, 1)));
+      const fieldX = 75;
+      const fieldY = 42;
+      const fieldW = 750;
+      const fieldH = 436;
+      const outerVisual = baseRadius + data.laneCount * laneGap;
+
+      let lanePaths = "";
+      for (let i = data.laneCount; i >= 0; i--) {
+        const radius = baseRadius + i * laneGap;
+        const isInner = i === 0;
+        lanePaths += `<path d="${ovalPath(cx1, cx2, cy, radius)}" fill="none" stroke="${isInner ? "#ffffff" : "rgba(255,255,255,0.72)"}" stroke-width="${isInner ? 5 : 3}" />`;
+      }
+
+      const topY = cy - baseRadius;
+      const bottomY = cy + baseRadius;
+      const finishX = cx2 + baseRadius;
+      const startX = finishX - 42;
+
+      svg.innerHTML = `
+        <rect x="${fieldX}" y="${fieldY}" width="${fieldW}" height="${fieldH}" rx="8" fill="rgba(255,255,255,0.10)" stroke="rgba(255,255,255,0.55)" stroke-width="3"/>
+        <path d="${ovalPath(cx1, cx2, cy, outerVisual)}" fill="rgba(43,94,50,0.24)" stroke="rgba(23,50,31,0.32)" stroke-width="2"/>
+        ${lanePaths}
+        ${line(cx1, cy, cx2, cy, "#1f5b37", 3, "10 9")}
+        ${line(cx1, cy, cx1, topY, "#f6c650", 5)}
+        ${line(cx1, topY, cx2, topY, "#244d2e", 4, "8 7")}
+        ${line(cx1, bottomY, cx2, bottomY, "#244d2e", 4, "8 7")}
+        ${line(finishX, cy - outerVisual + 8, finishX, cy + outerVisual - 8, "#ffffff", 6)}
+        ${line(startX, cy - outerVisual + 26, startX, cy + outerVisual - 26, "#f6c650", 5, "8 6")}
+        <circle cx="${cx1}" cy="${cy}" r="8" fill="#f6c650" stroke="#17321f" stroke-width="3"/>
+        <circle cx="${cx2}" cy="${cy}" r="8" fill="#f6c650" stroke="#17321f" stroke-width="3"/>
+        <circle cx="${cx1}" cy="${cy}" r="${baseRadius}" fill="none" stroke="#f6c650" stroke-width="3" stroke-dasharray="7 7"/>
+        ${text(cx1, cy + 31, "C1", 20)}
+        ${text(cx2, cy + 31, "C2", 20)}
+        ${text((cx1 + cx2) / 2, cy - 17, `StraightLength ≈ ${data.straightLength.toFixed(2)}m`, 17)}
+        ${text(cx1 - 62, cy - 62, `R_inner = ${data.rInner.toFixed(2)}m`, 16, "end")}
+        ${text(finishX + 15, cy - outerVisual - 10, "Finish", 16, "start", "#ffffff")}
+        ${text(startX - 12, cy + outerVisual + 28, "Start 建议位置", 16, "end", "#17321f")}
+        ${text(450, 505, `需要场地约 ${data.requiredLength.toFixed(2)}m × ${data.requiredWidth.toFixed(2)}m，外圈半径 ${data.outerRadius.toFixed(2)}m`, 16)}
+      `;
+    }
+
+    function update() {
+      const data = calculate();
+      updateNumbers(data);
+      updateSvg(data);
+    }
+
+    Object.values(fields).forEach((field) => {
+      field.addEventListener("input", update);
+      field.addEventListener("change", update);
+    });
+
+    update();
+  </script>
+</body>
+</html>

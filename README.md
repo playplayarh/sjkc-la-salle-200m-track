@@ -1,10 +1,12 @@
 # SJKC La Salle 200m Grass Track Marking Tool
 
-A mobile-friendly single-page calculator and practical Chinese guide for marking a school-use 200m grass track.
+A mobile-friendly single-page field reference, calculator, and practical Chinese guide for remarking a school-use 200m grass track when the old grass lines are no longer clear.
 
 ## Included
 
 - Live 200m track calculations
+- First-screen six-step field workflow
+- Common mistake prevention notes
 - SVG track diagram
 - First inner oval marking tutorial
 - Demonstration video
